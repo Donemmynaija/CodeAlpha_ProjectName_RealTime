@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Donemmynaija Connect</title>
+  <link rel="stylesheet" href="Donemmynaija_style.css" />
+</head>
+<body>
+  <header class="Donemmynaija_header">
+    <div class="Donemmynaija_header_inner">
+      <div class="Donemmynaija_brand">Donemmynaija Connect</div>
+      <div class="Donemmynaija_header_actions">
+        <span id="Donemmynaija_user_badge" class="Donemmynaija_badge"></span>
+        <button id="Donemmynaija_logout_btn" class="Donemmynaija_btn Donemmynaija_btn_outline Donemmynaija_hidden">Sign Out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="Donemmynaija_container">
+    <!-- Auth Card -->
+    <section id="Donemmynaija_auth_section" class="Donemmynaija_card Donemmynaija_auth_box">
+      <h1 class="Donemmynaija_title">Secure Real-Time Collaboration</h1>
+      <p class="Donemmynaija_subtitle">Sign in for multi-user video calling, screen sharing, whiteboard, and AES-256 encrypted chat &amp; files.</p>
+
+      <div class="Donemmynaija_tabs">
+        <button id="Donemmynaija_tab_register" class="Donemmynaija_tab Donemmynaija_tab_active">Register</button>
+        <button id="Donemmynaija_tab_login" class="Donemmynaija_tab">Sign In</button>
+      </div>
+
+      <form id="Donemmynaija_register_form" class="Donemmynaija_form">
+        <input id="Donemmynaija_reg_username" class="Donemmynaija_input" type="text" placeholder="Username" required />
+        <input id="Donemmynaija_reg_display_name" class="Donemmynaija_input" type="text" placeholder="Display Name" required />
+        <input id="Donemmynaija_reg_password" class="Donemmynaija_input" type="password" placeholder="Password (min 4 chars)" required />
+        <button type="submit" class="Donemmynaija_btn Donemmynaija_btn_primary">Create Account</button>
+      </form>
+
+      <form id="Donemmynaija_login_form" class="Donemmynaija_form Donemmynaija_hidden">
+        <input id="Donemmynaija_login_username" class="Donemmynaija_input" type="text" placeholder="Username" required />
+        <input id="Donemmynaija_login_password" class="Donemmynaija_input" type="password" placeholder="Password" required />
+        <button type="submit" class="Donemmynaija_btn Donemmynaija_btn_primary">Sign In</button>
+      </form>
+
+      <p id="Donemmynaija_auth_message" class="Donemmynaija_message"></p>
+    </section>
+
+    <!-- Main Collaboration Workspace -->
+    <section id="Donemmynaija_workspace" class="Donemmynaija_hidden">
+      <div class="Donemmynaija_card Donemmynaija_room_bar">
+        <div class="Donemmynaija_room_controls">
+          <input id="Donemmynaija_room_input" class="Donemmynaija_input" type="text" value="main-room" placeholder="Room ID" />
+          <button id="Donemmynaija_join_btn" class="Donemmynaija_btn Donemmynaija_btn_primary">Join Room</button>
+        </div>
+        <div class="Donemmynaija_media_controls">
+          <button id="Donemmynaija_toggle_cam_btn" class="Donemmynaija_btn Donemmynaija_btn_outline" disabled>Toggle Cam</button>
+          <button id="Donemmynaija_toggle_mic_btn" class="Donemmynaija_btn Donemmynaija_btn_outline" disabled>Toggle Mic</button>
+          <button id="Donemmynaija_share_screen_btn" class="Donemmynaija_btn Donemmynaija_btn_outline" disabled>Share Screen</button>
+        </div>
+      </div>
+
+      <div class="Donemmynaija_grid">
+        <!-- Left Column: Video & Whiteboard -->
+        <div class="Donemmynaija_main_col">
+          <div class="Donemmynaija_card">
+            <h2 class="Donemmynaija_card_title">Video Conference</h2>
+            <div id="Donemmynaija_video_grid" class="Donemmynaija_video_grid">
+              <div class="Donemmynaija_video_tile">
+                <video id="Donemmynaija_local_video" autoplay muted playsinline></video>
+                <span class="Donemmynaija_video_label">You</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="Donemmynaija_card">
+            <div class="Donemmynaija_board_header">
+              <h2 class="Donemmynaija_card_title">Shared Whiteboard</h2>
+              <div class="Donemmynaija_board_tools">
+                <input id="Donemmynaija_color_picker" type="color" value="#1d4ed8" title="Brush color" />
+                <input id="Donemmynaija_brush_size" type="range" min="1" max="12" value="3" title="Brush size" />
+                <button id="Donemmynaija_clear_board_btn" class="Donemmynaija_btn Donemmynaija_btn_outline">Clear</button>
+              </div>
+            </div>
+            <canvas id="Donemmynaija_whiteboard" width="760" height="320"></canvas>
+          </div>
+        </div>
+
+        <!-- Right Column: Encrypted Chat & Files -->
+        <aside class="Donemmynaija_side_col">
+          <div class="Donemmynaija_card">
+            <h2 class="Donemmynaija_card_title">Encrypted Chat (AES-256)</h2>
+            <div id="Donemmynaija_chat_box" class="Donemmynaija_chat_box"></div>
+            <form id="Donemmynaija_chat_form" class="Donemmynaija_inline_form">
+              <input id="Donemmynaija_chat_input" class="Donemmynaija_input" type="text" placeholder="Type encrypted message..." required />
+              <button type="submit" class="Donemmynaija_btn Donemmynaija_btn_primary">Send</button>
+            </form>
+          </div>
+
+          <div class="Donemmynaija_card">
+            <h2 class="Donemmynaija_card_title">Encrypted File Sharing</h2>
+            <form id="Donemmynaija_file_form" class="Donemmynaija_form">
+              <input id="Donemmynaija_file_input" class="Donemmynaija_input" type="file" required />
+              <button type="submit" class="Donemmynaija_btn Donemmynaija_btn_primary">Upload &amp; Share</button>
+            </form>
+            <div id="Donemmynaija_files_list" class="Donemmynaija_files_list"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="Donemmynaija_footer">
+    &copy; <span id="Donemmynaija_year"></span> Developed by Donemmynaija software development / Emmanuel Kolawole Adeyemi
+  </footer>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="Donemmynaija_app.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "name": "codealpha_projectname_realtime",
+  "version": "1.0.0",
+  "description": "Real-Time Communication & Collaboration App developed by Donemmynaija software development / Emmanuel Kolawole Adeyemi",
+  "main": "Donemmynaija_server.js",
+  "scripts": {
+    "start": "node Donemmynaija_server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "socket.io": "^4.7.5",
+    "sqlite3": "^5.1.7",
+    "cors": "^2.8.5"
+  }
+}
